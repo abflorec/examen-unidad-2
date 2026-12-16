@@ -1,0 +1,76 @@
+name: Reporte de bug
+description: Reportar un defecto detectado en pruebas o en producción.
+title: "[BUG] "
+labels: ["bug", "qa"]
+body:
+  - type: textarea
+    id: descripcion
+    attributes:
+      label: Descripción del defecto
+      placeholder: "Describe de forma clara y concisa el problema."
+    validations:
+      required: true
+
+  - type: input
+    id: hu
+    attributes:
+      label: Historia de usuario / escenario relacionado
+      placeholder: "HU-001 / Escenario: ..."
+    validations:
+      required: true
+
+  - type: textarea
+    id: pasos
+    attributes:
+      label: Pasos para reproducir
+      placeholder: |
+        1. ...
+        2. ...
+        3. ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: esperado
+    attributes:
+      label: Resultado esperado
+      placeholder: "¿Qué debería ocurrir?"
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: Resultado actual
+      placeholder: "¿Qué ocurre realmente?"
+    validations:
+      required: true
+
+  - type: input
+    id: entorno
+    attributes:
+      label: Entorno
+      placeholder: "Rama, sistema operativo, navegador, versión"
+    validations:
+      required: false
+
+  - type: dropdown
+    id: severidad
+    attributes:
+      label: Severidad
+      options:
+        - Crítica
+        - Alta
+        - Media
+        - Baja
+    validations:
+      required: true
+
+  - type: textarea
+    id: evidencia
+    attributes:
+      label: Evidencia
+      description: Logs, capturas de pantalla o salida de pruebas.
+      render: text
+    validations:
+      required: false

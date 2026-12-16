@@ -1,0 +1,89 @@
+name: Historia de Usuario
+description: Registrar una nueva historia de usuario en el Product Backlog.
+title: "[HU] "
+labels: ["user-story", "product-backlog"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Completa la ficha de la historia de usuario siguiendo el formato INVEST y los criterios de aceptación en Gherkin (GIVEN-WHEN-THEN).
+
+  - type: input
+    id: codigo
+    attributes:
+      label: Código de la historia
+      description: "Ejemplo: HU-001"
+      placeholder: "HU-001"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: epica
+    attributes:
+      label: Épica
+      options:
+        - EP-01 Gestión de inventario y kardex
+        - EP-02 Dispensación de recetas médicas
+        - EP-03 Historia clínica del paciente
+        - EP-04 Reportes y seguridad
+        - Otra
+    validations:
+      required: true
+
+  - type: textarea
+    id: historia
+    attributes:
+      label: Historia de usuario
+      description: "Formato: Como <rol>, quiero <funcionalidad> para <beneficio>."
+      placeholder: "Como químico farmacéutico, quiero ... para ..."
+    validations:
+      required: true
+
+  - type: textarea
+    id: criterios
+    attributes:
+      label: Criterios de aceptación (Gherkin)
+      description: Uno o más escenarios en formato Given/When/Then.
+      render: gherkin
+      placeholder: |
+        Escenario: ...
+          Dado ...
+          Cuando ...
+          Entonces ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: invest
+    attributes:
+      label: Evaluación INVEST
+      description: Indica cómo cumple cada criterio (Independiente, Negociable, Valiosa, Estimable, Small, Testeable).
+      placeholder: "- I: ...\n- N: ...\n- V: ...\n- E: ...\n- S: ...\n- T: ..."
+    validations:
+      required: true
+
+  - type: input
+    id: prioridad
+    attributes:
+      label: Prioridad
+      placeholder: "Alta / Media / Baja"
+    validations:
+      required: true
+
+  - type: input
+    id: estimacion
+    attributes:
+      label: Estimación (Story Points)
+      placeholder: "1, 2, 3, 5, 8"
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: dor
+    attributes:
+      label: Definition of Ready (DoR)
+      options:
+        - label: La historia tiene valor de negocio claro y rol identificado.
+        - label: Los criterios de aceptación están en Gherkin y son verificables.
+        - label: La historia cumple INVEST y está estimada.
+        - label: Se identificaron dependencias y reglas de negocio.
