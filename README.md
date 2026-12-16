@@ -57,10 +57,10 @@ BUILD SUCCESS
 
 | Rol | Integrante | Usuario GitHub |
 |---|---|---|
-| Líder de proyecto / Desarrollo | Alexander Bernabe Flores Cutipa | @abflorec |
-| Scrum Master / Análisis | Integrante 2 | @equipo-sm |
-| Desarrollo Backend | Integrante 3 | @equipo-backend |
-| QA / Pruebas | Integrante 4 | @equipo-qa |
+| Líder de proyecto / Desarrollo | Usuario 1 | @abflorec |
+| Scrum Master / Análisis | Usuario2 2 | @equipo-sm |
+| Desarrollo Backend | Usuario 3 | @equipo-backend |
+| QA / Pruebas | Usuario 4 | @equipo-qa |
 
 ## Documentación
 
