@@ -1,36 +1,29 @@
-# Product Backlog - FarmaSalud
+# Product Backlog — DBUN-Salud
 
-## Criterios de selección de los 3 requerimientos más relevantes
+**Product Owner:** Alexander Bernabe Flores Cutipa (@abflorec)  
+**Última actualización:** Sprint 2 (cierre del examen)
 
-Se seleccionaron HU-001, HU-002 y HU-003 porque cubren el flujo operativo crítico de la farmacia: **controlar el stock (kardex)**, **entregar medicamentos con receta (dispensación)** y **registrar la atención clínica del paciente (historia clínica)**. Las tres son de alto valor para el usuario, viables de implementar y testear en dos sprints, y permiten demostrar la trazabilidad completa solicitada.
+## Backlog priorizado
 
-## Product Backlog
+| Orden | Código | Historia / ítem | Épica | Prioridad | SP | Sprint | Estado |
+|---:|---|---|---|---|---:|---|---|
+| 1 | HU-001 | Admisión al servicio médico de DBUN-Salud | EP-01 | Alta | 8 | 1 | Terminada |
+| 2 | HU-002 | Derivación de pacientes a especialistas | EP-02 | Alta | 5 | 2 | Terminada |
+| 3 | HU-003 | Kardex con señales de vencimiento de lotes para reabastecimiento | EP-03 | Alta | 8 | 2 | Terminada |
+| 4 | HU-004 | Reporte de atenciones y derivaciones por especialidad | EP-04 | Media | 5 | 3 | Backlog |
+| 5 | HU-005 | Control de acceso por roles y auditoría de operaciones | EP-04 | Media | 8 | 3 | Backlog |
+| 6 | HU-006 | Registro de atenciones médicas y recetas asociadas | EP-01 | Media | 8 | 3 | Backlog |
+| 7 | HU-007 | Gestión de proveedores y órdenes de compra de farmacia | EP-03 | Baja | 5 | 3 | Backlog |
+| 8 | HU-008 | Panel de indicadores de stock y vencimientos | EP-03 | Baja | 5 | 4 | Backlog |
 
-| ID | Épica | Historia de usuario (resumen) | Prioridad | Estimación (SP) | Sprint | Estado |
-|---|---|---|---|---|---|---|
-| HU-001 | EP-01 Inventario y kardex | Registrar entradas y salidas de medicamentos por lote con saldo actualizado y alertas de vencimiento/stock mínimo. | Alta | 8 | Sprint 1 | Hecho |
-| HU-002 | EP-02 Dispensación | Dispensar recetas médicas descontando stock FEFO y rechazar la dispensación cuando falta stock sin descontar parcialmente. | Alta | 5 | Sprint 2 | Hecho |
-| HU-003 | EP-03 Historia clínica | Registrar la atención clínica del paciente con validación de signos vitales y diagnóstico obligatorio. | Alta | 5 | Sprint 2 | Hecho |
-| HU-004 | EP-01 Inventario y kardex | Consultar el kardex histórico por medicamento y rango de fechas. | Media | 5 | Backlog | Pendiente |
-| HU-005 | EP-01 Inventario y kardex | Registrar bajas por vencimiento o merma con sustento. | Media | 3 | Backlog | Pendiente |
-| HU-006 | EP-02 Dispensación | Anular o devolver una receta dispensada con reposición de stock. | Media | 5 | Backlog | Pendiente |
-| HU-007 | EP-03 Historia clínica | Consultar el historial de atenciones por paciente. | Media | 3 | Backlog | Pendiente |
-| HU-008 | EP-04 Reportes y seguridad | Iniciar sesión con control de acceso por roles. | Alta | 5 | Backlog | Pendiente |
-| HU-009 | EP-04 Reportes y seguridad | Generar reporte de movimientos de kardex y stock valorizado. | Baja | 5 | Backlog | Pendiente |
-| HU-010 | EP-04 Reportes y seguridad | Generar reporte de atenciones y recetas dispensadas. | Baja | 3 | Backlog | Pendiente |
+## Resumen de estimación
 
-**Total del backlog:** 47 Story Points. **Comprometido en la entrega:** 18 SP (HU-001 + HU-002 + HU-003).
+| Sprint | Historias comprometidas | SP comprometidos | SP terminados |
+|---|---|---:|---:|
+| Sprint 1 | HU-001 | 8 | 8 |
+| Sprint 2 | HU-002, HU-003 | 13 | 13 |
+| **Total entregado** | **3 historias** | **21** | **21** |
 
-## Fichas detalladas de las historias seleccionadas
+## Priorización
 
-- [HU-001 - Kardex por lote y alertas](../user-stories/HU-001.md)
-- [HU-002 - Dispensación de recetas FEFO](../user-stories/HU-002.md)
-- [HU-003 - Registro de historia clínica](../user-stories/HU-003.md)
-
-## Definition of Ready (resumen)
-
-Una historia ingresa a un Sprint solo si cumple: valor claramente identificado, rol definido, criterios de aceptación en Gherkin, evaluación INVEST, estimación en Story Points, dependencias conocidas y DoR completo (ver [`docs/quality/DOR.md`](../quality/DOR.md)).
-
-## Definition of Done (resumen)
-
-Una historia se considera terminada cuando: el código está revisado y fusionado vía Pull Request, los escenarios BDD están automatizados y en verde, el pipeline CI está en verde, los criterios de aceptación están validados por el Product Owner y la documentación/trazabilidad está actualizada (ver [`docs/quality/DOD.md`](../quality/DOD.md)).
+Se aplicó el criterio de mayor valor operativo primero: la admisión habilita la atención médica; la derivación completa el flujo clínico; el kardex con señales de vencimiento protege el abastecimiento de farmacia. Las historias pendientes quedan priorizadas para futuras iteraciones.

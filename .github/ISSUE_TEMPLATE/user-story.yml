@@ -22,9 +22,9 @@ body:
     attributes:
       label: Épica
       options:
-        - EP-01 Gestión de inventario y kardex
-        - EP-02 Dispensación de recetas médicas
-        - EP-03 Historia clínica del paciente
+        - EP-01 Admisión al servicio médico
+        - EP-02 Derivación a especialistas
+        - EP-03 Kardex y abastecimiento de farmacia
         - EP-04 Reportes y seguridad
         - Otra
     validations:
@@ -35,7 +35,7 @@ body:
     attributes:
       label: Historia de usuario
       description: "Formato: Como <rol>, quiero <funcionalidad> para <beneficio>."
-      placeholder: "Como químico farmacéutico, quiero ... para ..."
+      placeholder: "Como enfermero de admisión, quiero ... para ..."
     validations:
       required: true
 
