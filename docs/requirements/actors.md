@@ -1,45 +1,34 @@
-# Actores del sistema
+# Actores y casos de uso — DBUN-Salud
 
-## 1. Actores identificados
+## 1. Contexto
 
-| Actor | Tipo | Descripción | Necesidad principal |
+DBUN-Salud es el sistema integral de salud y kardex para farmacia de la Dirección de Bienestar Universitario. Atiende a la comunidad universitaria en tres procesos clave: admisión al servicio médico, derivación a especialistas y control de existencias de farmacia con señales de vencimiento.
+
+## 2. Actores
+
+| Actor | Descripción | Necesidad principal |
+|---|---|---|
+| Paciente universitario | Estudiante, docente o administrativo que solicita atención médica. | Ser admitido y recibir atención oportuna y derivación especializada. |
+| Enfermero de admisión | Personal que registra el ingreso al servicio médico. | Validar identidad y código universitario, evitar duplicidad de admisiones activas. |
+| Médico por especialidad | Profesional que atiende y deriva pacientes. | Derivar a otra especialidad con prioridad y motivo clínico. |
+| Personal de farmacia | Responsable del kardex y abastecimiento de medicamentos. | Conocer lotes próximos a vencer y recibir sugerencias de reabastecimiento. |
+| Administrador del sistema | Gestiona catálogos, stock mínimo y parámetros de alerta. | Configurar reglas y supervisar la operación. |
+
+## 3. Casos de uso
+
+| Código | Caso de uso | Actores | Historia relacionada |
 |---|---|---|---|
-| **Paciente** | Persona | Persona que acude a la farmacia para recibir atención y medicamentos. | Recibir sus medicamentos correctos, en la cantidad indicada y con fecha de vencimiento vigente; que su atención quede registrada. |
-| **Médico** | Persona | Profesional que atiende al paciente y emite la receta médica. | Registrar una historia clínica confiable con signos vitales, diagnóstico y tratamiento. |
-| **Químico Farmacéutico** | Persona | Responsable de la dispensación y del control del inventario. | Mantener el kardex actualizado por lote, dispensar recetas con stock disponible y recibir alertas de vencimiento y stock mínimo. |
-| **Administrador / Regente de farmacia** | Persona | Gestor del establecimiento. | Consultar reportes de inventario, kardex, atenciones y usuarios del sistema. |
-| **Sistema de alertas** | Sistema | Proceso interno que evalúa vencimientos y stock mínimo. | Notificar oportunamente al químico farmacéutico para evitar pérdidas y quiebres de stock. |
+| CU-01 | Registrar admisión al servicio médico | Enfermero de admisión, paciente universitario | HU-001 |
+| CU-02 | Consultar admisión activa | Enfermero de admisión, médico | HU-001, HU-002 |
+| CU-03 | Derivar paciente a especialista | Médico por especialidad | HU-002 |
+| CU-04 | Consultar derivaciones por paciente | Médico, enfermero | HU-002 |
+| CU-05 | Registrar entrada y salida de medicamentos | Personal de farmacia | HU-003 |
+| CU-06 | Consultar señales de vencimiento | Personal de farmacia | HU-003 |
+| CU-07 | Consultar sugerencias de reabastecimiento | Personal de farmacia, administrador | HU-003 |
 
-## 2. Casos de uso por actor
+## 4. Reglas transversales
 
-### Paciente
-- Recibir atención médica y que su diagnóstico quede registrado en su historia clínica.
-- Recibir medicamentos dispensados según receta.
-
-### Médico
-- Registrar atención clínica (signos vitales, diagnóstico y tratamiento) - **HU-003**.
-- Consultar el historial de atenciones de un paciente.
-
-### Químico Farmacéutico
-- Registrar entradas y salidas de medicamentos por lote - **HU-001**.
-- Consultar stock por medicamento y por lote.
-- Recibir alertas de vencimiento próximo y de stock mínimo - **HU-001**.
-- Dispensar recetas médicas descontando stock FEFO - **HU-002**.
-
-### Administrador / Regente
-- Consultar el kardex y los movimientos del inventario.
-- Gestionar usuarios, roles y reportes (fuera del alcance de esta entrega).
-
-### Sistema de alertas
-- Evaluar lotes próximos a vencer dentro de una ventana de días configurada.
-- Evaluar medicamentos cuyo stock cae por debajo del mínimo configurado.
-
-## 3. Matriz de permisos (alcance de la entrega)
-
-| Funcionalidad | Paciente | Médico | Químico Farmacéutico | Administrador |
-|---|---|---|---|---|
-| Registrar atención clínica (HU-003) | No | Sí | No | Sí |
-| Consultar historia clínica | Solo propia | Sí | No | Sí |
-| Registrar entrada/salida de kardex (HU-001) | No | No | Sí | Sí |
-| Consultar stock y alertas (HU-001) | No | No | Sí | Sí |
-| Dispensar receta (HU-002) | No | No | Sí | No |
+- Toda persona admitida debe pertenecer a la comunidad universitaria y contar con código universitario.
+- La derivación solo procede si existe una admisión activa del paciente.
+- Las salidas de farmacia se realizan por FEFO (First Expired, First Out) y no pueden exceder el stock disponible.
+- Las fechas de referencia permiten pruebas reproducibles sin depender del reloj del sistema.

@@ -1,38 +1,19 @@
-# Definition of Ready (DoR)
+# Definition of Ready (DoR) — DBUN-Salud
 
-Una historia de usuario está **lista para entrar a un Sprint** cuando cumple todos los criterios siguientes. El Product Owner y el equipo Scrum revisan esta lista durante la refinación del backlog.
+Una historia está lista para ingresar a un sprint cuando cumple todos los puntos:
 
-## 1. Checklist general
+- [x] Tiene rol, funcionalidad y beneficio redactados en formato de historia de usuario.
+- [x] Está asociada a una épica y priorizada en el Product Backlog.
+- [x] Tiene criterios de aceptación en Gherkin, verificables y sin ambigüedad.
+- [x] Cumple INVEST y cuenta con estimación en Story Points.
+- [x] Las reglas de negocio y validaciones están identificadas.
+- [x] Las dependencias están resueltas o explicitadas (por ejemplo, HU-002 requiere HU-001).
+- [x] Existe claridad sobre cómo se probará (Cucumber + Maven).
 
-- [ ] La historia tiene código único, título descriptivo, épica y rol identificado.
-- [ ] Está redactada en formato: *Como \<rol\>, quiero \<funcionalidad\> para \<beneficio\>*.
-- [ ] El valor de negocio y el beneficio para el usuario son claros.
-- [ ] Los criterios de aceptación están escritos en Gherkin (`Dado / Cuando / Entonces`) y son verificables.
-- [ ] Las reglas de negocio y validaciones están documentadas.
-- [ ] La historia fue evaluada con los criterios INVEST.
-- [ ] El equipo la estimó en Story Points (Planning Poker).
-- [ ] Se identificaron dependencias, riesgos y datos de prueba necesarios.
-- [ ] El equipo cuenta con el ambiente, las herramientas y el acceso al repositorio.
-- [ ] La historia fue aceptada por el Product Owner para el Sprint.
+## Evidencia por historia
 
-## 2. Verificación de las historias seleccionadas
-
-| Criterio DoR | HU-001 | HU-002 | HU-003 |
-|---|---|---|---|
-| Código, título, épica y rol definidos | Sí | Sí | Sí |
-| Formato de historia de usuario | Sí | Sí | Sí |
-| Valor de negocio claro | Sí | Sí | Sí |
-| Criterios de aceptación en Gherkin | 6 escenarios | 2 escenarios | 3 escenarios |
-| Reglas de negocio documentadas | Sí | Sí | Sí |
-| Evaluación INVEST | Cumple | Cumple | Cumple |
-| Estimación en Story Points | 8 SP | 5 SP | 5 SP |
-| Dependencias identificadas | Ninguna crítica | Requiere `KardexService` (HU-001) | Ninguna |
-| Datos de prueba definidos | Lotes, vencimientos, stock mínimo | Recetas, DNI, medicamentos | DNI, signos vitales, diagnóstico |
-| Aceptada por el Product Owner | Sí | Sí | Sí |
-
-## 3. Evidencia documental
-
-- Fichas: `docs/user-stories/HU-001.md`, `HU-002.md`, `HU-003.md`.
-- Backlog priorizado: `docs/product-backlog/backlog.md`.
-- Evaluación INVEST: `docs/quality/INVEST.md`.
-- Escenarios Gherkin: `tests/features/*.feature`.
+| Historia | DoR | Observación |
+|---|---|---|
+| HU-001 | Cumple | 5 escenarios definidos desde el inicio; sin dependencias externas. |
+| HU-002 | Cumple | Antecedente BDD reutiliza la admisión de HU-001. |
+| HU-003 | Cumple | Fecha de referencia fija 2026-06-15 para alertas deterministas. |
