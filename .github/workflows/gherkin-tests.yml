@@ -1,0 +1,48 @@
+name: BDD - Gherkin Tests
+
+on:
+  push:
+    paths:
+      - 'tests/features/**'
+      - 'tests/java/**'
+      - 'src/main/java/**'
+      - 'pom.xml'
+      - '.github/workflows/gherkin-tests.yml'
+  pull_request:
+    paths:
+      - 'tests/features/**'
+      - 'tests/java/**'
+      - 'src/main/java/**'
+      - 'pom.xml'
+      - '.github/workflows/gherkin-tests.yml'
+  workflow_dispatch:
+
+jobs:
+  cucumber:
+    name: Escenarios Gherkin (Cucumber)
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Descargar codigo
+        uses: actions/checkout@v4
+
+      - name: Configurar JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+
+      - name: Ejecutar escenarios BDD
+        run: mvn -B test
+
+      - name: Publicar reporte Cucumber
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cucumber-report
+          path: |
+            target/cucumber-report.html
+            target/cucumber.json
+            target/surefire-reports/
+          if-no-files-found: warn

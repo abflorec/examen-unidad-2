@@ -1,0 +1,62 @@
+name: Tarea técnica
+description: Registrar una tarea del Sprint Backlog asociada a una historia de usuario.
+title: "[TASK] "
+labels: ["task", "sprint-backlog"]
+body:
+  - type: input
+    id: historia
+    attributes:
+      label: Historia de usuario relacionada
+      placeholder: "HU-001"
+    validations:
+      required: true
+
+  - type: input
+    id: sprint
+    attributes:
+      label: Sprint
+      placeholder: "Sprint 1 / Sprint 2"
+    validations:
+      required: true
+
+  - type: textarea
+    id: descripcion
+    attributes:
+      label: Descripción de la tarea
+      placeholder: "¿Qué actividad debe realizarse?"
+    validations:
+      required: true
+
+  - type: textarea
+    id: criterios
+    attributes:
+      label: Criterios de aceptación de la tarea
+      placeholder: "- [ ] ..."
+    validations:
+      required: true
+
+  - type: input
+    id: responsable
+    attributes:
+      label: Responsable
+      placeholder: "@usuario"
+    validations:
+      required: true
+
+  - type: input
+    id: horas
+    attributes:
+      label: Horas estimadas
+      placeholder: "4"
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: dod
+    attributes:
+      label: Definition of Done (DoD)
+      options:
+        - label: Código implementado y revisado mediante Pull Request.
+        - label: Pruebas BDD/unitarias ejecutadas y aprobadas localmente.
+        - label: Integración continua (GitHub Actions) en estado verde.
+        - label: Documentación y evidencia actualizadas.

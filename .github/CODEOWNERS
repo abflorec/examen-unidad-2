@@ -1,0 +1,10 @@
+# Code Owners - FarmaSalud
+# Equipo de 4 integrantes (ver README.md, seccion 2).
+# Propietario verificado actualmente en GitHub:
+* @abflorec
+
+# Asignacion por rol (activar cuando se confirmen las cuentas reales del equipo):
+# /docs/ @abflorec        # Product Owner
+# /.github/ @equipo-sm    # Scrum Master / DevOps
+# /src/ @equipo-backend   # Backend Developer
+# /tests/ @equipo-qa      # QA Engineer / Frontend
